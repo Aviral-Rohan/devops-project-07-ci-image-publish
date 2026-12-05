@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+Dockerfile
+.dockerignore
+tests/
+.pytest_cache/
+.flake8
+requirements-dev.txt
