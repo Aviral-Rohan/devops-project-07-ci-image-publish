@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ["v*.*.*"]
 
 permissions:
   contents: read
@@ -82,3 +83,21 @@ jobs:
         with:
           name: frontend-test-report
           path: frontend/reports/
+  
+  api-image:
+    needs: api
+    uses: ./.github/workflows/build-image.yml
+    with:
+      image: rohanaviral/brewcart-api
+      context: api
+      push: ${{ github.event_name == 'push' }}
+    secrets: inherit
+
+  frontend-image:
+    needs: frontend
+    uses: ./.github/workflows/build-image.yml
+    with:
+      image: rohanaviral/brewcart-web
+      context: frontend
+      push: ${{ github.event_name == 'push' }}
+    secrets: inherit
