@@ -1,4 +1,5 @@
 const express = require("express");
+const args = require("minimist")(process.argv.slice(2));
 
 const API_URL = process.env.API_URL || "http://localhost:5000";
 
@@ -25,7 +26,7 @@ app.get("/", async (req, res) => {
 });
 
 if (require.main === module) {
-  const port = process.env.PORT || 3000;
+  const port = args.port || process.env.PORT || 3000;
   app.listen(port, () => console.log(`BrewCart frontend on port ${port}`));
 }
 
